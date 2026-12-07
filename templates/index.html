@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0b1020">
+    <title>CodeLens | Smart Code Analyzer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header class="topbar">
+        <a class="brand" href="/" aria-label="CodeLens home">
+            <span class="brand-mark">&lt;/&gt;</span>
+            <span><strong>CodeLens</strong><small>SMART CODE ANALYZER</small></span>
+        </a>
+        <div class="topbar-status"><span class="status-dot"></span> C compiler analysis workspace</div>
+    </header>
+
+    <main>
+        <section class="intro">
+            <div class="eyebrow">COMPILER DESIGN PROJECT <span></span> C LANGUAGE</div>
+            <h1>Find errors. Understand code.<br><em>Write with confidence.</em></h1>
+            <p>Inspect your program with lexical, syntax and semantic analysis, then review actionable diagnostics.</p>
+        </section>
+
+        <section class="workspace" aria-label="C code analysis workspace">
+            <article class="panel source-panel">
+                <div class="panel-heading">
+                    <div><span class="section-kicker">01 / SOURCE</span><h2>Code editor</h2></div>
+                    <div class="toolbar-actions">
+                        <button id="sampleBtn" class="button button-muted" type="button">Load sample</button>
+                        <button id="clearBtn" class="button button-muted" type="button">Clear</button>
+                    </div>
+                </div>
+                <div class="editor-frame">
+                    <pre id="lines" class="line-numbers" aria-hidden="true">1</pre>
+                    <textarea id="code" aria-label="C source code" spellcheck="false"
+                        autocapitalize="off" autocomplete="off" autocorrect="off"
+                        placeholder="Type or paste your C code here..."></textarea>
+                </div>
+                <div class="editor-footer">
+                    <span>Educational C subset <span class="muted-separator">·</span> Diagnostics include line and column</span>
+                    <button id="run" class="button button-primary" type="button">
+                        <span aria-hidden="true">▶</span> Analyze code
+                    </button>
+                </div>
+                <div id="requestError" class="request-error" role="alert" hidden></div>
+            </article>
+
+            <article class="panel results-panel">
+                <div class="panel-heading results-heading">
+                    <div><span class="section-kicker">02 / ANALYSIS</span><h2>Analysis results</h2></div>
+                    <span id="status" class="run-status">Ready to analyze</span>
+                </div>
+                <div class="stats" aria-label="Analysis summary">
+                    <div class="stat-card"><span>LEXICAL ERRORS</span><strong id="lex">—</strong></div>
+                    <div class="stat-card"><span>SYNTAX ERRORS</span><strong id="syn">—</strong></div>
+                    <div class="stat-card"><span>SEMANTIC ERRORS</span><strong id="sem">—</strong></div>
+                    <div class="stat-card"><span>WARNINGS</span><strong id="warningCount">—</strong></div>
+                </div>
+                <div class="total-strip"><span>All detected errors</span><strong id="total">—</strong></div>
+                <nav class="tabs" aria-label="Analysis result views">
+                    <button class="tab active" data-tab="diagnostics" type="button">Diagnostics</button>
+                    <button class="tab" data-tab="symbols" type="button">Symbol table</button>
+                    <button class="tab" data-tab="tokens" type="button">Tokens</button>
+                    <button class="tab" data-tab="report" type="button">Report</button>
+                </nav>
+                <div id="diagnostics" class="tab-content" role="region" aria-live="polite">
+                    <div class="empty-state"><span class="empty-icon">⌁</span><p>Run analysis to see categorized diagnostics and corrections.</p></div>
+                </div>
+                <div id="symbols" class="tab-content is-hidden" role="region">
+                    <div class="empty-state"><span class="empty-icon">◇</span><p>The symbol table will appear here after analysis.</p></div>
+                </div>
+                <div id="tokens" class="tab-content is-hidden" role="region">
+                    <div class="empty-state"><span class="empty-icon">#</span><p>The token list will appear here after analysis.</p></div>
+                </div>
+                <div id="report" class="tab-content is-hidden" role="region">
+                    <div class="empty-state"><span class="empty-icon">▤</span><p>Your analysis report will appear here after analysis.</p></div>
+                </div>
+            </article>
+        </section>
+        <footer><span>CodeLens</span> <span class="muted-separator">·</span> Flask + Python <span class="muted-separator">·</span> Compiler Design</footer>
+    </main>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
